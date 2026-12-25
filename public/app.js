@@ -59,6 +59,12 @@ function analyzeDeal (event) {
 		alert("Numbers can't be negative. Enter 0 or higher.");
 		return;
 	}
+	
+	// Stop if there is no cash put in since the return can't be calculated
+	if (downPayment === 0 && closingCosts === 0) {
+		alert("Enter a down payment or closing costs to calculate a return.");
+		return;
+	}
 
 	// Calls calculateMortgage with these three values and saves what it returns
 	let monthlyMortgage = calculateMortgage (listPrice, downPayment, interestRate);
