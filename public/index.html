@@ -29,7 +29,7 @@
     			<div>
 					<!-- List price -->
 					<label for="listPriceInput">List price ($)</label>
-					<input type="number" id="listPriceInput" step="any">
+					<input type="number" id="listPriceInput" step="any" min="1" required>
 				</div>
 				
 				<div>
@@ -41,17 +41,17 @@
 				<div>
 					<!-- Monthly income and expenses -->
 					<label for="monthlyRent">Monthly rent ($)</label>
-					<input type="number" id="monthlyRent" step="any">
+					<input type="number" id="monthlyRent" step="any" required>
 				</div>
 				
 				<div>
 					<label for="yearlyTaxes">Yearly taxes ($)</label>
-					<input type="number" id="yearlyTaxes" step="any">
+					<input type="number" id="yearlyTaxes" step="any" required>
 				</div>
 				
 				<div>
 					<label for="monthlyInsurance">Monthly insurance ($)</label>
-					<input type="number" id="monthlyInsurance" step="any">
+					<input type="number" id="monthlyInsurance" step="any" required>
 				</div>
 				
 				<div>
@@ -152,7 +152,7 @@
 					</tr>
 					
 					<tr>
-						<td>Vacancy (5%)</td>
+						<td id="vacancyLabel">Vacancy</td>
 						<td class="amount" id="vacancyAmount"></td>
 					</tr>
 					

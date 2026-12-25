@@ -12,9 +12,9 @@ function setupPage () {
 	addButtonListener();
 }
 
-// Listens for the user to click the Analyze button, then runs analyzeDeal
+// Listens for the form to be submitted then runs analyzeDeal
 function addButtonListener () {
-	$("#analyzeBtn").click(analyzeDeal);
+	$("form").submit(analyzeDeal);
 }
 
 // Reads the input with this id and gives it back as a number
@@ -61,7 +61,6 @@ function analyzeDeal (event) {
 	}
 
 	// Calls calculateMortgage with these three values and saves what it returns
-	// Without passing them in, the function has nothing to calculate with
 	let monthlyMortgage = calculateMortgage (listPrice, downPayment, interestRate);
 	
 	// Turns the vacancy percent into dollars of the rent
@@ -89,7 +88,7 @@ function analyzeDeal (event) {
 	showResults (listPrice, monthlyProfit, yearlyProfit, cashReturn, targetReturn );
 	
 	// Fills the cash flow table with the monthly numbers
-	displayMonthlyCashFlow (monthlyRent, vacancyAmount, monthlyMortgage, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, managementAmount, monthlyProfit);
+	displayMonthlyCashFlow (monthlyRent, vacancyRate, vacancyAmount, monthlyMortgage, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, managementAmount, monthlyProfit);
 }
 
 // Takes the list price, down payment and interest rate, and returns the monthly mortgage
@@ -143,22 +142,39 @@ function calculateCashReturn (listPrice, downPayment, closingCosts, yearlyProfit
 // Shows the results on the page
 function showResults (listPrice, monthlyProfit, yearlyProfit, cashReturn, targetReturn ) {
 
+	// Tells the user if the deal meets their goal
+	$("#goalDetail").text("Return is " + Math.round(cashReturn * 10) / 10 + "% and your target is " + targetReturn + "%.");
+	if ( cashReturn < 0) {
+		$("#goalTitle").text("Losing money at the list price");
+		$("#goalBox").css("border-color", "red");
+	} else if (cashReturn < targetReturn) {
+		$("#goalTitle").text("Below your goal at the list price");
+		$("#goalBox").css("border-color", "orange");
+	} else {
+		$("#goalTitle").text("Meets your goal at the list price");
+		$("#goalBox").css("border-color", "green");
+	}
+
 	// Adds a dollar sign and commas to the list price
-	$("#listPrice").text("$" + listPrice.toLocaleString() );
+	$("#listPrice").text("$" + listPrice.toLocaleString());
 	
-	$("#monthlyProfit").text("$" + Math.round(monthlyProfit).toLocaleString() );
+	
 	// Red if the user loses money each month and green if not
 	if (monthlyProfit < 0) {
+		$("#monthlyProfit").text("-$" + Math.abs(Math.round(monthlyProfit)).toLocaleString());
 		$("#monthlyProfit").css("color", "red");
 	} else {
+		$("#monthlyProfit").text("$" + Math.round(monthlyProfit).toLocaleString());
 		$("#monthlyProfit").css("color", "green");
 	}
 	
-	$("#yearlyProfit").text("$" + Math.round(yearlyProfit).toLocaleString() );
+	
 	// Same colors for the whole year
 	if (yearlyProfit < 0) {
+		$("#yearlyProfit").text("-$" + Math.abs(Math.round(yearlyProfit)).toLocaleString());
 		$("#yearlyProfit").css("color", "red");
 	} else {
+		$("#yearlyProfit").text("$" + Math.round(yearlyProfit).toLocaleString());
 		$("#yearlyProfit").css("color", "green");
 	}
 	
@@ -177,10 +193,12 @@ function showResults (listPrice, monthlyProfit, yearlyProfit, cashReturn, target
 }
 
 // Fills in the monthly cash flow table
-function displayMonthlyCashFlow (monthlyRent, vacancyAmount, monthlyMortgage, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, managementAmount, monthlyProfit) {
+function displayMonthlyCashFlow (monthlyRent, vacancyRate, vacancyAmount, monthlyMortgage, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, managementAmount, monthlyProfit) {
 	
 	// Rent is the money coming in
 	$("#rentAmount").text("$" + Math.round(monthlyRent).toLocaleString());
+	
+	$("#vacancyLabel").text("Vacancy (" + vacancyRate + "%)");
 	
 	// These are the costs so each one gets a minus sign
 	$("#vacancyAmount").text("-$" + Math.round(vacancyAmount).toLocaleString());
