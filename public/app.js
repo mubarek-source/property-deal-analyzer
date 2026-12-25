@@ -50,24 +50,33 @@ function analyzeDeal (event) {
 	
 	let interestRate = getNumber("#interestRate");
 	
-	// A negative interest rate isn't valid, so warn the user and stop before calculating
-	if (interestRate < 0) {
-		alert("Interest rate can't be negative. Enter 0 or higher.");
-		return;
-	}
-	
 	let closingCosts = getNumber("#closingCosts");
 	
 	let targetReturn = getNumber("#targetReturn");
+	
+	// Stop if the user typed a negative number in any box
+	if (Math.min(listPrice, monthlyRent, yearlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, vacancyRate, managementFee, downPayment, interestRate, closingCosts, targetReturn) < 0) {
+		alert("Numbers can't be negative. Enter 0 or higher.");
+		return;
+	}
 
 	// Calls calculateMortgage with these three values and saves what it returns
 	// Without passing them in, the function has nothing to calculate with
 	let monthlyMortgage = calculateMortgage (listPrice, downPayment, interestRate);
 	
+	// Turns the vacancy percent into dollars of the rent
+	let vacancyAmount = monthlyRent * (vacancyRate / 100);
+	
+	// Turns the management percent into dollars of the rent
+	let managementAmount = monthlyRent * (managementFee / 100);
+	
+	// Taxes are entered per year, so this gets one month
+	let monthlyTaxes = yearlyTaxes / 12;
+	
+	
 	// Sends the rent and costs to get what's left each month
 	let monthlyProfit =
-		calculateMonthlyProfit (monthlyRent, vacancyRate, managementFee, yearlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, monthlyMortgage);
-	console.log(monthlyProfit);
+		calculateMonthlyProfit (monthlyRent, vacancyAmount, managementAmount, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, monthlyMortgage);
 	
 	// Times 12 to get the profit for the whole year
 	let yearlyProfit = monthlyProfit * 12;
@@ -75,7 +84,12 @@ function analyzeDeal (event) {
 	// Sends the numbers to find the return on the cash put in
 	let cashReturn = 
 		calculateCashReturn (listPrice, downPayment, closingCosts, yearlyProfit );
-	console.log(cashReturn);
+	
+	// Puts the results in the summary cards
+	showResults (listPrice, monthlyProfit, yearlyProfit, cashReturn, targetReturn );
+	
+	// Fills the cash flow table with the monthly numbers
+	displayMonthlyCashFlow (monthlyRent, vacancyAmount, monthlyMortgage, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, managementAmount, monthlyProfit);
 }
 
 // Takes the list price, down payment and interest rate, and returns the monthly mortgage
@@ -107,16 +121,7 @@ function calculateMortgage (listPrice, downPayment, interestRate) {
 
 
 // Takes the rent and all the costs, and returns the monthly profit
-function calculateMonthlyProfit (monthlyRent, vacancyRate, managementFee, yearlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, monthlyMortgage) {
-
-	// Turns the vacancy percent into dollars of the rent
-	let vacancyAmount = monthlyRent * (vacancyRate / 100);
-	
-	// Turns the management percent into dollars of the rent
-	let managementAmount = monthlyRent * (managementFee / 100);
-	
-	// Taxes are entered per year, so this gets one month
-	let monthlyTaxes = yearlyTaxes / 12;
+function calculateMonthlyProfit (monthlyRent, vacancyAmount, managementAmount, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, monthlyMortgage) {
 	
 	// Adds up every monthly cost, including the mortgage
 	let totalExpenses = vacancyAmount + managementAmount + monthlyTaxes + monthlyInsurance + monthlyRepairs + monthlyHoa + monthlyMortgage;
@@ -133,4 +138,71 @@ function calculateCashReturn (listPrice, downPayment, closingCosts, yearlyProfit
 		listPrice * (downPayment / 100) + listPrice * (closingCosts / 100);
 	let cashReturn = (yearlyProfit / cashInvested) * 100;
 	return cashReturn;
+}
+
+// Shows the results on the page
+function showResults (listPrice, monthlyProfit, yearlyProfit, cashReturn, targetReturn ) {
+
+	// Adds a dollar sign and commas to the list price
+	$("#listPrice").text("$" + listPrice.toLocaleString() );
+	
+	$("#monthlyProfit").text("$" + Math.round(monthlyProfit).toLocaleString() );
+	// Red if the user loses money each month and green if not
+	if (monthlyProfit < 0) {
+		$("#monthlyProfit").css("color", "red");
+	} else {
+		$("#monthlyProfit").css("color", "green");
+	}
+	
+	$("#yearlyProfit").text("$" + Math.round(yearlyProfit).toLocaleString() );
+	// Same colors for the whole year
+	if (yearlyProfit < 0) {
+		$("#yearlyProfit").css("color", "red");
+	} else {
+		$("#yearlyProfit").css("color", "green");
+	}
+	
+
+	
+	$("#cashReturn").text(Math.round(cashReturn * 10) / 10 + "%");
+	// Same colors for the cash on cash return
+	if (cashReturn < 0) {
+		$("#cashReturn").css("color", "red");
+	} else if (cashReturn < targetReturn){
+		$("#cashReturn").css("color", "orange");
+	} else {
+		$("#cashReturn").css("color", "green");
+	}
+
+}
+
+// Fills in the monthly cash flow table
+function displayMonthlyCashFlow (monthlyRent, vacancyAmount, monthlyMortgage, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, managementAmount, monthlyProfit) {
+	
+	// Rent is the money coming in
+	$("#rentAmount").text("$" + Math.round(monthlyRent).toLocaleString());
+	
+	// These are the costs so each one gets a minus sign
+	$("#vacancyAmount").text("-$" + Math.round(vacancyAmount).toLocaleString());
+	
+	$("#mortgageAmount").text("-$" + Math.round(monthlyMortgage).toLocaleString());
+	
+	$("#taxAmount").text("-$" + Math.round(monthlyTaxes).toLocaleString());
+	
+	$("#insuranceAmount").text("-$" + Math.round(monthlyInsurance).toLocaleString());
+	
+	$("#repairAmount").text("-$" + Math.round(monthlyRepairs).toLocaleString());
+	
+	$("#hoaAmount").text("-$" + Math.round(monthlyHoa).toLocaleString());
+	
+	$("#managementAmount").text("-$" + Math.round(managementAmount).toLocaleString());
+	
+	// Shows what's left in green or a loss in red
+	if (monthlyProfit < 0) {
+		$("#profitAmount").text("-$" + Math.abs(Math.round(monthlyProfit)).toLocaleString());
+		$("#profitAmount").css("color","red");
+	} else{
+		$("#profitAmount").text("$" + Math.round(monthlyProfit).toLocaleString());
+		$("#profitAmount").css("color","green");
+	}
 }
