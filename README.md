@@ -1,34 +1,35 @@
 # Property Deal Analyzer
 
-This website helps you figure out whether a property is a good deal to invest in.
+This website helps you figure out if a property is a good deal to invest in.
 
-**Status:** in progress. The features below are what I'm building.
-
-## How it works
-
-1. You enter the address of a property you're interested in.
-2. The website pulls the property details and current listing information.
-3. It runs a comparative market analysis using similar nearby homes to estimate what the property is worth.
-4. It estimates the rent and subtracts the expenses to find the cash flow.
-5. It shows you the results.
+You type in the price, rent and costs of a property. It shows you what you would make each month and the most you can pay and still meet your goal.
 
 ## What you'll see
 
-- Estimated property value
-- Estimated monthly profit
-- Estimated yearly profit
-- Cash-on-cash return (yearly profit compared with the cash you put in)
-- A suggested offer price
+- A verdict that says if the deal meets your goal at the list price
+- Your maximum offer
+- Monthly and yearly profit
+- Cash-on-cash return (yearly profit compared to the cash you put in)
+- A monthly cash flow table
+
+## How to run it
+
+1. Download or clone this repo
+2. Open `public/index.html` in your browser
+3. Fill in your numbers and click Analyze
+
+## How the maximum offer works
+
+The website starts at double the list price and lowers it by $1,000 at a time until the return meets your target.
 
 ## Why I built this
 
-I used to be a licensed realtor, and I wanted to make it easier to see why a property is or isn't a good deal.
+I used to be a licensed realtor and I wanted to make it easier to see why a property is or isn't a good deal.
 
 ## Built with
 
-- JavaScript, Node.js and Express
-- RentCast API for property data
+HTML, CSS, JavaScript and jQuery
 
 ## Please read
 
-Everything this website shows is an estimate. Do not treat it as the property's actual value or guaranteed profit, and it is not financial advice. Before you make an offer, talk to a local realtor for current advice about the property and the market.
+These numbers are only estimates and not financial advice. The mortgage is based on a 30 year loan. Taxes and other costs stay the same when the price is lowered. Talk to a local realtor before you make an offer.
