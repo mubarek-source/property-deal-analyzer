@@ -2,7 +2,7 @@
 <!--
     Name: Mubarek Mohamed
     File: index.html
-    Description: 
+    Description: The page where the user enters property numbers and sees if the deal meets their goal
 -->
 
 <html lang="en">
@@ -18,10 +18,10 @@
     <!-- Page header -->
     <header>
         <h1>Property Deal Analyzer</h1>
-        <p>See if a property is worth investing in, and why. Example data.</p>
+        <p>See if a property is worth investing in, and why.</p>
     </header>
 
-    <!--  -->
+    <!-- Form and results -->
     <main>
     
     	<form>
@@ -103,8 +103,8 @@
     	
 		<!-- Deal verdict: text will be updated by jQuery based on the result -->
 		<div id="goalBox" class="goalFeedback">
-			<p id="goalTitle">Below your goal at the list price</p>
-			<p class= "good" id="goalDetail">Return is 5.4% and your target is 8%.</p>
+			<p id="goalTitle">Enter your numbers and click Analyze</p>
+			<p id="goalDetail"></p>
 		</div>
 		
 		<!-- Summary cards: values and colors will be updated by jQuery -->
@@ -115,10 +115,10 @@
 				<p class="stat-number" id="listPrice"></p>
 			</div>
 
-			<!-- Highest offer that still meets my target -->
+			<!-- Most the user can pay and still meet their goal -->
 			<div id="offerCard">
-				<p>Highest offer for your target</p>
-				<p id="offerPrice" class="stat-number">$263,000</p>
+				<p>Your maximum offer</p>
+				<p id="offerPrice" class="stat-number"></p>
 			</div>
 
 			<!-- Monthly profit -->
@@ -140,7 +140,7 @@
 			</div>
 		</div>
 		
-		<!-- Cash flow and comps -->
+		<!-- Cash flow table -->
 		<div class="details">
 			<!-- Monthly cash flow -->
 			<div class="cashFlow">

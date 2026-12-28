@@ -90,8 +90,11 @@ function analyzeDeal (event) {
 	let cashReturn = 
 		calculateCashReturn (listPrice, downPayment, closingCosts, yearlyProfit );
 	
+	// Finds the most the user can pay and still meet their goal
+	let highestOffer = findHighestOffer (listPrice, downPayment, interestRate, closingCosts, targetReturn, monthlyRent, vacancyAmount, managementAmount, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa);
+	
 	// Puts the results in the summary cards
-	showResults (listPrice, monthlyProfit, yearlyProfit, cashReturn, targetReturn );
+	showResults (listPrice,highestOffer, monthlyProfit, yearlyProfit, cashReturn, targetReturn );
 	
 	// Fills the cash flow table with the monthly numbers
 	displayMonthlyCashFlow (monthlyRent, vacancyRate, vacancyAmount, monthlyMortgage, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, managementAmount, monthlyProfit);
@@ -145,8 +148,32 @@ function calculateCashReturn (listPrice, downPayment, closingCosts, yearlyProfit
 	return cashReturn;
 }
 
+// Lowers the price by $1000 until the return meets the user target
+function findHighestOffer (listPrice, downPayment, interestRate, closingCosts, targetReturn, monthlyRent, vacancyAmount, managementAmount, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa) {
+	let offerPrice = listPrice * 2;
+	let offerMortgage = calculateMortgage (offerPrice, downPayment, interestRate);
+	let offerProfit = calculateMonthlyProfit (monthlyRent, vacancyAmount, managementAmount, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, offerMortgage);
+	let offerYearlyProfit = offerProfit * 12;
+	let offerReturn = calculateCashReturn (offerPrice, downPayment, closingCosts,  offerYearlyProfit);
+	
+	// Stops when the goal is met or the price gets too low
+	while (offerReturn < targetReturn && offerPrice > 1000) {
+		offerPrice = offerPrice - 1000;
+		offerMortgage = calculateMortgage (offerPrice, downPayment, interestRate);
+		offerProfit = calculateMonthlyProfit (monthlyRent, vacancyAmount, managementAmount, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, offerMortgage);
+		offerYearlyProfit = offerProfit * 12;
+		offerReturn = calculateCashReturn (offerPrice, downPayment, closingCosts,  offerYearlyProfit);
+	
+	}
+	// Returns 0 when no price can reach the goal
+	if (offerReturn < targetReturn) {
+		return 0;
+	}
+	return offerPrice;
+}
+
 // Shows the results on the page
-function showResults (listPrice, monthlyProfit, yearlyProfit, cashReturn, targetReturn ) {
+function showResults (listPrice, highestOffer, monthlyProfit, yearlyProfit, cashReturn, targetReturn ) {
 
 	// Tells the user if the deal meets their goal
 	$("#goalDetail").text("Return is " + Math.round(cashReturn * 10) / 10 + "% and your target is " + targetReturn + "%.");
@@ -164,6 +191,20 @@ function showResults (listPrice, monthlyProfit, yearlyProfit, cashReturn, target
 	// Adds a dollar sign and commas to the list price
 	$("#listPrice").text("$" + listPrice.toLocaleString());
 	
+	// Shows the most the user can pay or a message
+	if (highestOffer === 0){
+		$("#offerPrice").text("No price meets your goal.");
+		$("#offerPrice").css("color", "red");
+		$("#offerPrice").css("font-size", "18px");
+	} else if ((highestOffer === listPrice * 2)) {
+		$("#offerPrice").text("Over $" + highestOffer.toLocaleString());
+		$("#offerPrice").css("color", "black");
+		$("#offerPrice").css("font-size", "24px");
+	} else {
+		$("#offerPrice").text("$" + highestOffer.toLocaleString());
+		$("#offerPrice").css("color", "black");
+		$("#offerPrice").css("font-size", "24px");
+	}
 	
 	// Red if the user loses money each month and green if not
 	if (monthlyProfit < 0) {
@@ -174,7 +215,6 @@ function showResults (listPrice, monthlyProfit, yearlyProfit, cashReturn, target
 		$("#monthlyProfit").css("color", "green");
 	}
 	
-	
 	// Same colors for the whole year
 	if (yearlyProfit < 0) {
 		$("#yearlyProfit").text("-$" + Math.abs(Math.round(yearlyProfit)).toLocaleString());
@@ -183,7 +223,6 @@ function showResults (listPrice, monthlyProfit, yearlyProfit, cashReturn, target
 		$("#yearlyProfit").text("$" + Math.round(yearlyProfit).toLocaleString());
 		$("#yearlyProfit").css("color", "green");
 	}
-	
 
 	
 	$("#cashReturn").text(Math.round(cashReturn * 10) / 10 + "%");
@@ -230,3 +269,4 @@ function displayMonthlyCashFlow (monthlyRent, vacancyRate, vacancyAmount, monthl
 		$("#profitAmount").css("color","green");
 	}
 }
+
