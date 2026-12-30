@@ -12,6 +12,10 @@ You type in the price, rent and costs of a property. It shows you what you would
 - Cash-on-cash return (yearly profit compared to the cash you put in)
 - A monthly cash flow table
 
+## Still in progress
+
+Log in, sign up, saving deals and the My deals page are not working yet. The screens are there and I'm adding a database next.
+
 ## How to run it
 
 1. Download or clone this repo

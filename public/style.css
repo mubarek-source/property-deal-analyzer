@@ -1,7 +1,7 @@
 /*	
 	Name: Mubarek Mohamed
     File: style.css
-    Description: stylesheet for index.html
+    Description: Styles for all the pages
 */
 /* Page: centered with a light background */
 body {
@@ -11,22 +11,42 @@ body {
 	margin: 0 auto;
 }
 
-/* Header: navy banner with rounded corners */
+/* Header: navy banner with the title and links */
 header {
 	background-color: navy;
 	border-radius: 10px;
 	color: white;
 	margin: 10px;
-	margin-left: 10px;
 	padding: 10px 23px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
 }
 header h1 {
-	color: white;
 	margin-bottom: -10px;
 }
 header p {
 	color: white;
 	font-size: 18px;
+}
+
+/* Navigation links */
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+/* Highlights the current page */
+#activeNav {
+    font-weight: bold;
+    text-decoration: underline;
 }
 
 /* Form: white card holding the inputs */
@@ -41,7 +61,6 @@ form {
 }
 /* Labels: each on its own line */
 form label {
-	color: black;
 	display: block;
 }
 /* Inputs and button: same width and shape */
@@ -55,20 +74,9 @@ form button {
 	font-size: 16px;
 }
 form input {
-	background-color: white;
-	color: black;
 	border: 1px solid lightgray;
 	margin-top: 6px;
 	margin-bottom: 16px;
-}
-/* Button: navy, turns green on hover */
-form button {
-	background-color: navy;
-	color: white;
-	border: none;
-}
-form button:hover {
-	background-color: green;
 }
 
 /* Input grid: as many columns as fit */
@@ -78,6 +86,30 @@ form button:hover {
 	gap: 10px;
 }
 
+/* Buttons: navy and green on hover */
+form button,
+.saveDeal button {
+	background-color: navy;
+	color: white;
+	border: none;
+}
+
+form button:hover,
+.saveDeal button:hover {
+	background-color: green;
+}
+
+/* Save deal button */
+.saveDeal {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.saveDeal button {
+    border-radius: 8px;
+    padding: 12px 30px;
+    font-size: 16px;
+}
 
 /* Verdict: box with a status-color border */
 .goalFeedback {
@@ -102,63 +134,41 @@ form button:hover {
 /* Each card: grows and shrinks from about 140px */
 .stats > div {
 	flex: 1 1 140px;
-	padding: 12px;
+	background-color: white;
 	border-radius: 10px;
+	padding: 12px;
 }
 
 .stats p {
-	margin:0;
+	margin: 0;
 }
 
-/* List price */
-#listPriceCard {
-	background-color: white;
-}
-
-/* Offer card */
-#offerCard{
-	background-color: white;
-}
-
-/* Monthly and yearly profit */
-#monthlyCard,
-#yearlyCard {
-	background-color: white;
-}
-
-/* Cash-on-cash return */
-#returnCard {
-	background-color: white;
-}
 /* Card numbers: large and bold */
-.stat-number {
+.stat-number,
+.cardValue {
 	font-size: 24px;
 	font-weight: bold;
 }
 
-/* Details: cash flow and similar homes, side by side */
-details {
-	display: flex;
-}
-
-/* Card headings */
-.details h2 {
-	color: navy;
-}
-/* Cash flow card: white box with a light border */
-.cashFlow {
+/* White boxes around the tables */
+.cashFlow,
+.deals {
 	background-color: white;
 	border: 2px solid lightgray;
 	border-radius: 10px;
 	padding: 6px 10px;
 	margin: 10px;
 }
-/* Cash flow table: fills the card, joined row lines */
-.cashFlow table {
+
+.cashFlow h2 {
+	color: navy;
+}
+
+/* Tables: full width with joined row lines */
+table {
 	width: 100%;
 	border-collapse: collapse;
 }
-/* Table rows: thin line under each */
 td {
 	border-bottom: 1px solid lightgray;
 	padding-bottom: 6px;
@@ -167,4 +177,43 @@ td {
 /* Amount column: aligned right */
 .amount {
 	text-align: right;
+}
+
+/* Saved deals table */
+#dealsTable th {
+	color: navy;
+	text-align: left;
+	padding: 10px;
+	border-bottom: 2px solid lightgray;
+}
+#dealsTable td {
+	padding: 10px;
+}
+
+
+/* Login and sign up box */
+.accountBox {
+	background-color: white;
+	border: 1px solid lightgray;
+	border-radius: 10px;
+	max-width: 400px;
+	margin: 80px auto;
+	padding: 25px;
+}
+.accountBox h1 {
+	color: navy;
+	text-align: center;
+	margin-bottom: 25px;
+}
+.accountBox form {
+	margin: 0;
+	border: none;
+	padding: 0;
+}
+.accountBox p {
+	text-align: center;
+}
+.accountBox a {
+	color: navy;
+	font-weight: bold;
 }

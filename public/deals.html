@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+    Name: Mubarek Mohamed
+    File: deals.html
+    Description: Page where users can view their saved property deals
+-->
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Deals</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+	<script src="deals.js" defer></script> 
+</head>
+
+<body>
+	
+	<!-- Page header and navigation -->
+    <header>
+    	<div>
+        	<h1>Property Deal Analyzer</h1>
+        	<p>View and compare your saved properties.</p>
+        </div>
+        
+        <!-- Navigation links -->
+        <nav>
+        	<a href="index.html">Analyze</a>
+        	<a href="deals.html" id="activeNav">My deals</a>
+        	<a href="login.html">Log out</a>
+    	</nav>
+    </header>
+    
+	<main>
+		
+		<!-- Summary cards -->
+		<div class="stats">
+    		<div class="summaryCard">
+        		<p>Saved deals</p>
+        		<p class="cardValue" id="savedDeals"></p>
+    		</div>
+
+    		<div class="summaryCard">
+        		<p>Meet your goal</p>
+        		<p class="cardValue" id="goalDeals"></p>
+    		</div>
+
+    		<div class="summaryCard">
+        		<p>Best return</p>
+        		<p class="cardValue" id="bestReturn"></p>
+    		</div>
+		</div>
+		
+		<!-- Analyzed properties -->
+		<div class="deals">
+    		<table id="dealsTable">
+        		<tr>
+            		<th>Rank</th>
+            		<th>Property</th>
+            		<th>List price</th>
+            		<th>Monthly profit</th>
+            		<th>Cash return</th>
+            		<th>Max offer</th>
+            		<th>Actions</th>
+        		</tr>
+    		</table>
+		</div>
+	</main>
+    
+</body>
+</html>

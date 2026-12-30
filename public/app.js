@@ -7,8 +7,9 @@
 // Runs setupPage once all the elements are loaded in the browser
 $(document).ready(setupPage);
 
-// Sets up the page by running addButtonListener
+// Sets up the page by hiding Save Deal and adding the button listener
 function setupPage () {
+	$(".saveDeal").hide();
 	addButtonListener();
 }
 
@@ -234,7 +235,9 @@ function showResults (listPrice, highestOffer, monthlyProfit, yearlyProfit, cash
 	} else {
 		$("#cashReturn").css("color", "green");
 	}
-
+	
+	// Show Save Deal button
+	$(".saveDeal").show();
 }
 
 // Fills in the monthly cash flow table

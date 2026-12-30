@@ -15,10 +15,20 @@
 </head>
 
 <body>
-    <!-- Page header -->
+    <!-- Page header and navigation -->
     <header>
-        <h1>Property Deal Analyzer</h1>
-        <p>See if a property is worth investing in, and why.</p>
+    	<div>
+        	<h1>Property Deal Analyzer</h1>
+        	<p>See if a property is worth investing in, and why.</p>
+        </div>
+        
+        <!-- Navigation links -->
+        <nav>
+        	<a href="index.html" id="activeNav">Analyze</a>
+        	<a href="deals.html">My deals</a>
+        	<a href="login.html">Log out</a>
+    	</nav>
+    	
     </header>
 
     <!-- Form and results -->
@@ -26,6 +36,13 @@
     
     	<form>
     		<div class="fields">
+    		
+    			<!-- Property address -->
+				<div>
+    				<label for="propertyAddress">Property Address</label>
+    				<input type="text" id="propertyAddress" placeholder="123 Main St, Minneapolis, MN 55401" required>
+				</div>
+				
     			<div>
 					<!-- List price -->
 					<label for="listPriceInput">List price ($)</label>
@@ -192,12 +209,15 @@
 					</tr>
 					
 				</table>
+				
+				<!-- Save analyzed property -->
+    			<div class="saveDeal">
+        			<button type="button" id="saveDealBtn">Save Deal</button>
+    			</div>
+    			
 			</div>
 	
-			
 		</div>
-		
-		
 		
     </main>
 </body>
