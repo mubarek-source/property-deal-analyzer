@@ -25,11 +25,26 @@ const app = express();
 // Reads what the forms send so it can be used in req.body
 app.use(express.urlencoded({ extended: true }));
 
-// Lets the browser open the files in the public folder
-app.use(express.static("public"));
-
 // Remembers who is logged in. The cookie lasts one day
 app.use(session({ secret: process.env.SESSION_SECRET, resave: false, saveUninitialized: false, cookie: { maxAge: 1000 * 60 * 60 * 24 } }));
+
+// Opens the login page first when someone visits the site
+app.get("/", function(req, res) {
+    res.redirect("/login.html");
+});
+
+// Only logged in users can open the analyzer and My deals
+app.get(["/index.html", "/deals.html"], function(req, res, next) {
+    if (!req.session.userId) {
+        res.redirect("/login.html");
+    } else {
+        res.set("Cache-Control", "no-store");
+        next();
+    }
+});
+
+// Lets the browser open the files in the public folder
+app.use(express.static("public"));
 
 // Database login info from .env
 const connection = mysql.createConnection({
@@ -142,6 +157,22 @@ app.post("/login", function(req, res) {
             // Tell the browser the login worked
             res.send("Logged in.");
         });
+    });
+});
+
+// Log out: runs when the user clicks a log out link
+app.get("/logout", function(req, res) {
+    // Delete the session so the server forgets the user
+    req.session.destroy(function(err) {
+        // Runs after the session is deleted
+        if (err) {
+            console.log(err);
+            res.status(500).send("Something went wrong.");
+            return;
+        }
+
+        // Send the user back to the login page
+        res.redirect("/login.html");
     });
 });
 

@@ -25,7 +25,7 @@ function getNumber(id) {
 
 // Runs when the user clicks Analyze
 function analyzeDeal (event) {
-	// Stops the browser from reloading the page so my code can handle it
+	// Stops the page from reloading so the results stay on screen
 	event.preventDefault();
 	
 	// Gets all the user inputs as numbers
@@ -273,3 +273,9 @@ function displayMonthlyCashFlow (monthlyRent, vacancyRate, vacancyAmount, monthl
 	}
 }
 
+// If the back arrow brings up a saved copy then reload so the server can check the login
+$(window).on("pageshow", function(event) {
+    if (event.originalEvent.persisted) {
+        window.location.reload();
+    }
+});
