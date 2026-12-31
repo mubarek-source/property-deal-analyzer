@@ -19,8 +19,12 @@ Log in, sign up, saving deals and the My deals page are not working yet. The scr
 ## How to run it
 
 1. Download or clone this repo
-2. Open `public/index.html` in your browser
-3. Fill in your numbers and click Analyze
+2. Open the project folder in your terminal.
+3. Run node server.js.
+4. Open http://localhost:3000 in your browser.
+5. Fill in your property numbers and click Analyze.
+
+Note: The website now needs to run through the Express server instead of opening index.html directly
 
 ## How the maximum offer works
 

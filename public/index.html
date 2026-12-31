@@ -2,7 +2,7 @@
 <!--
     Name: Mubarek Mohamed
     File: index.html
-    Description: The page where the user enters property numbers and sees if the deal meets their goal
+    Description: The page where the user types in property numbers and sees if the deal meets their target
 -->
 
 <html lang="en">
@@ -11,214 +11,182 @@
     <title>Property Deal Analyzer</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
-	<script src="app.js" defer></script> 
+    <script src="app.js" defer></script>
 </head>
 
 <body>
-    <!-- Page header and navigation -->
+    <!-- Title at the top of the page -->
     <header>
-    	<div>
-        	<h1>Property Deal Analyzer</h1>
-        	<p>See if a property is worth investing in, and why.</p>
+        <div>
+            <h1>Property Deal Analyzer</h1>
+            <p>See if a property is worth investing in, and why.</p>
         </div>
-        
-        <!-- Navigation links -->
+
+        <!-- Links to the other pages. Log out only goes to the login page for now -->
         <nav>
-        	<a href="index.html" id="activeNav">Analyze</a>
-        	<a href="deals.html">My deals</a>
-        	<a href="login.html">Log out</a>
-    	</nav>
-    	
+            <a href="index.html" id="activeNav">Analyze</a>
+            <a href="deals.html">My deals</a>
+            <a href="login.html">Log out</a>
+        </nav>
     </header>
 
     <!-- Form and results -->
     <main>
-    
-    	<form>
-    		<div class="fields">
-    		
-    			<!-- Property address -->
-				<div>
-    				<label for="propertyAddress">Property Address</label>
-    				<input type="text" id="propertyAddress" placeholder="123 Main St, Minneapolis, MN 55401" required>
-				</div>
-				
-    			<div>
-					<!-- List price -->
-					<label for="listPriceInput">List price ($)</label>
-					<input type="number" id="listPriceInput" step="any" min="1" required>
-				</div>
-				
-				<div>
-					<!-- Bedrooms, for the area rent later -->
-					<label for="bedrooms">Bedrooms</label>
-					<input type="number" id="bedrooms">
-				</div>
-				
-				<div>
-					<!-- Monthly income and expenses -->
-					<label for="monthlyRent">Monthly rent ($)</label>
-					<input type="number" id="monthlyRent" step="any" required>
-				</div>
-				
-				<div>
-					<label for="yearlyTaxes">Yearly taxes ($)</label>
-					<input type="number" id="yearlyTaxes" step="any" required>
-				</div>
-				
-				<div>
-					<label for="monthlyInsurance">Monthly insurance ($)</label>
-					<input type="number" id="monthlyInsurance" step="any" required>
-				</div>
-				
-				<div>
-					<label for="monthlyRepairs">Monthly repairs ($)</label>
-					<input type="number" id="monthlyRepairs" step="any">
-				</div>
-				
-				<div>
-					<label for="monthlyHoa">Monthly HOA ($)</label>
-					<input type="number" id="monthlyHoa" value="0" step="any">
-				</div>
-				
-				<div>
-					<!-- Percentages the user can change -->
-					<label for="vacancyRate">Vacancy (%)</label>
-					<input type="number" id="vacancyRate" value="5" step="any">
-				</div>
-				
-				<div>
-					<label for="managementFee">Management fee (%)</label>
-					<input type="number" id="managementFee" value="0" step="any">
-				</div>
-			
-				<div>
-					<label for="downPayment">Down payment (%)</label>
-					<input type="number" id="downPayment" value="20" step="any">
-				</div>
-			
-				<div>
-					<label for="interestRate">Interest rate (%)</label>
-					<input type="number" id="interestRate" value="6.5" step="any">
-				</div>
 
-				<div>
-					<label for="closingCosts">Closing costs (%)</label>
-					<input type="number" id="closingCosts" value="3" step="any">
-				</div>
-			
-				<div>
-					<label for="targetReturn">Target return (%)</label>
-					<input type="number" id="targetReturn" value="8" step="any">
-				</div>
-				
-			</div>
-			
-			<button id="analyzeBtn">Analyze</button>
-			
-    	</form>
-    	
-		<!-- Deal verdict: text will be updated by jQuery based on the result -->
-		<div id="goalBox" class="goalFeedback">
-			<p id="goalTitle">Enter your numbers and click Analyze</p>
-			<p id="goalDetail"></p>
-		</div>
-		
-		<!-- Summary cards: values and colors will be updated by jQuery -->
-		<div class="stats">
-			<!-- List price -->
-			<div id="listPriceCard">
-				<p>List price</p>
-				<p class="stat-number" id="listPrice"></p>
-			</div>
+        <form>
+            <div class="fields">
 
-			<!-- Most the user can pay and still meet their goal -->
-			<div id="offerCard">
-				<p>Your maximum offer</p>
-				<p id="offerPrice" class="stat-number"></p>
-			</div>
+                <!-- Property details. The address does not get saved yet and bedrooms is not part of the math -->
+                <div>
+                    <label for="propertyAddress">Property Address</label>
+                    <input type="text" id="propertyAddress" placeholder="123 Main St, Minneapolis, MN 55401" required>
+                </div>
+                <div>
+                    <label for="listPriceInput">List price ($)</label>
+                    <input type="number" id="listPriceInput" step="any" min="1" required>
+                </div>
+                <div>
+                    <label for="bedrooms">Bedrooms</label>
+                    <input type="number" id="bedrooms">
+                </div>
 
-			<!-- Monthly profit -->
-			<div id="monthlyCard">
-				<p>Monthly profit</p>
-				<p class="stat-number" id="monthlyProfit"></p>
-			</div>
+                <!-- Rent and costs. Taxes are per year and the others are per month -->
+                <div>
+                    <label for="monthlyRent">Monthly rent ($)</label>
+                    <input type="number" id="monthlyRent" step="any" required>
+                </div>
+                <div>
+                    <label for="yearlyTaxes">Yearly taxes ($)</label>
+                    <input type="number" id="yearlyTaxes" step="any" required>
+                </div>
+                <div>
+                    <label for="monthlyInsurance">Monthly insurance ($)</label>
+                    <input type="number" id="monthlyInsurance" step="any" required>
+                </div>
+                <div>
+                    <label for="monthlyRepairs">Monthly repairs ($)</label>
+                    <input type="number" id="monthlyRepairs" step="any">
+                </div>
+                <div>
+                    <label for="monthlyHoa">Monthly HOA ($)</label>
+                    <input type="number" id="monthlyHoa" value="0" step="any">
+                </div>
 
-			<!-- Yearly profit -->
-			<div id="yearlyCard">
-				<p>Yearly profit</p>
-				<p class="stat-number" id="yearlyProfit"></p>
-			</div>
+                <!-- Percentages. These start with a value that the user can change -->
+                <div>
+                    <label for="vacancyRate">Vacancy (%)</label>
+                    <input type="number" id="vacancyRate" value="5" step="any">
+                </div>
+                <div>
+                    <label for="managementFee">Management fee (%)</label>
+                    <input type="number" id="managementFee" value="0" step="any">
+                </div>
+                <div>
+                    <label for="downPayment">Down payment (%)</label>
+                    <input type="number" id="downPayment" value="20" step="any">
+                </div>
+                <div>
+                    <label for="interestRate">Interest rate (%)</label>
+                    <input type="number" id="interestRate" value="6.5" step="any">
+                </div>
+                <div>
+                    <label for="closingCosts">Closing costs (%)</label>
+                    <input type="number" id="closingCosts" value="3" step="any">
+                </div>
+                <div>
+                    <label for="targetReturn">Target return (%)</label>
+                    <input type="number" id="targetReturn" value="8" step="any">
+                </div>
 
-			<!-- Cash-on-cash return -->
-			<div id="returnCard">
-				<p>Cash-on-cash return</p>
-				<p class="stat-number" id="cashReturn"></p>
-			</div>
-		</div>
-		
-		<!-- Cash flow table -->
-		<div class="details">
-			<!-- Monthly cash flow -->
-			<div class="cashFlow">
-				<h2>Monthly cash flow</h2>
-				<table id="monthlyCashFlow">
-					<tr>
-						<td>Rent</td>
-						<td class="amount" id="rentAmount"></td>
-					</tr>
-					
-					<tr>
-						<td id="vacancyLabel">Vacancy</td>
-						<td class="amount" id="vacancyAmount"></td>
-					</tr>
-					
-					<tr>
-						<td>Mortgage</td>
-						<td class="amount" id="mortgageAmount"></td>
-					</tr>
-					
-					<tr>
-						<td>Taxes</td>
-						<td class="amount" id="taxAmount"></td>
-					</tr>
-					
-					<tr>
-						<td>Insurance</td>
-						<td class="amount" id="insuranceAmount"></td>
-					</tr>
-					
-					<tr>
-						<td>Repairs</td>
-						<td class="amount" id="repairAmount"></td>
-					</tr>
-					
-					<!-- HOA and management fee -->
-					<tr>
-						<td>HOA</td>
-						<td class="amount" id="hoaAmount"></td>
-					</tr>
-					<tr>
-						<td>Management</td>
-						<td  class="amount" id="managementAmount"></td>
-					</tr>
-					
-					<tr>
-						<td>Profit</td>
-						<td class="amount" id="profitAmount"></td>
-					</tr>
-					
-				</table>
-				
-				<!-- Save analyzed property -->
-    			<div class="saveDeal">
-        			<button type="button" id="saveDealBtn">Save Deal</button>
-    			</div>
-    			
-			</div>
-	
-		</div>
-		
+            </div>
+
+            <button id="analyzeBtn">Analyze</button>
+
+        </form>
+
+        <!-- Says if the deal meets the target. app.js fills this in -->
+        <div id="goalBox" class="goalFeedback">
+            <p id="goalTitle">Enter your numbers and click Analyze</p>
+            <p id="goalDetail"></p>
+        </div>
+
+        <!-- Result cards that app.js fills in -->
+        <div class="stats">
+            <div id="listPriceCard">
+                <p>List price</p>
+                <p class="stat-number" id="listPrice"></p>
+            </div>
+            <div id="offerCard">
+                <p>Your maximum offer</p>
+                <p id="offerPrice" class="stat-number"></p>
+            </div>
+            <div id="monthlyCard">
+                <p>Monthly profit</p>
+                <p class="stat-number" id="monthlyProfit"></p>
+            </div>
+            <div id="yearlyCard">
+                <p>Yearly profit</p>
+                <p class="stat-number" id="yearlyProfit"></p>
+            </div>
+            <div id="returnCard">
+                <p>Cash-on-cash return</p>
+                <p class="stat-number" id="cashReturn"></p>
+            </div>
+        </div>
+
+        <!-- Cash flow table -->
+        <div class="details">
+            <div class="cashFlow">
+                <h2>Monthly cash flow</h2>
+
+                <!-- Money in and money out each month -->
+                <table id="monthlyCashFlow">
+                    <tr>
+                        <td>Rent</td>
+                        <td class="amount" id="rentAmount"></td>
+                    </tr>
+                    <tr>
+                        <td id="vacancyLabel">Vacancy</td>
+                        <td class="amount" id="vacancyAmount"></td>
+                    </tr>
+                    <tr>
+                        <td>Mortgage</td>
+                        <td class="amount" id="mortgageAmount"></td>
+                    </tr>
+                    <tr>
+                        <td>Taxes</td>
+                        <td class="amount" id="taxAmount"></td>
+                    </tr>
+                    <tr>
+                        <td>Insurance</td>
+                        <td class="amount" id="insuranceAmount"></td>
+                    </tr>
+                    <tr>
+                        <td>Repairs</td>
+                        <td class="amount" id="repairAmount"></td>
+                    </tr>
+                    <tr>
+                        <td>HOA</td>
+                        <td class="amount" id="hoaAmount"></td>
+                    </tr>
+                    <tr>
+                        <td>Management</td>
+                        <td class="amount" id="managementAmount"></td>
+                    </tr>
+                    <tr>
+                        <td>Profit</td>
+                        <td class="amount" id="profitAmount"></td>
+                    </tr>
+                </table>
+
+                <!-- Save Deal button. It does not work yet -->
+                <div class="saveDeal">
+                    <button type="button" id="saveDealBtn">Save Deal</button>
+                </div>
+
+            </div>
+        </div>
+
     </main>
 </body>
 </html>
