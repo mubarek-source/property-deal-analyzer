@@ -12,19 +12,44 @@ You type in the price, rent and costs of a property. It shows you what you would
 - Cash-on-cash return (yearly profit compared to the cash you put in)
 - A monthly cash flow table
 
+## Accounts and saved deals
+
+- Sign up, log in and log out
+- Passwords are hashed with bcrypt before they are saved
+- You have to be logged in to use the analyzer
+- Save a deal to your account. The same address can only be saved once
+
 ## Still in progress
 
-Log in, sign up, saving deals and the My deals page are not working yet. The screens are there and I'm adding a database next.
+The My deals page does not show your saved deals yet. That is what I'm working on next.
 
 ## How to run it
 
-1. Download or clone this repo
-2. Open the project folder in your terminal.
-3. Run node server.js.
-4. Open http://localhost:3000 in your browser.
-5. Fill in your property numbers and click Analyze.
+You need Node.js and MySQL installed.
 
-Note: The website now needs to run through the Express server instead of opening index.html directly
+1. Download or clone this repo.
+2. Open the project folder in your terminal and run `npm install`.
+3. Log in to MySQL with `mysql -u root -p` and run:
+
+```sql
+CREATE DATABASE IF NOT EXISTS property_analyzer;
+USE property_analyzer;
+SOURCE src/schema.sql;
+```
+
+4. Type `exit` to leave MySQL.
+5. Make a file named `.env` in the project folder with your own values:
+
+```
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=property_analyzer
+SESSION_SECRET=a_long_random_string
+```
+
+6. Run `node server.js`.
+7. Open http://localhost:3000, create an account and log in.
 
 ## How the maximum offer works
 
@@ -36,7 +61,7 @@ I used to be a licensed realtor and I wanted to make it easier to see why a prop
 
 ## Built with
 
-HTML, CSS, JavaScript and jQuery
+HTML, CSS, JavaScript, jQuery, Node.js, Express, MySQL, bcrypt and express-session
 
 ## Please read
 

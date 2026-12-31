@@ -176,5 +176,40 @@ app.get("/logout", function(req, res) {
     });
 });
 
+// Save deal: runs when the user clicks Save Deal
+app.post("/deals", function(req, res) {
+    // Stop here if the user is not logged in. 401 means not allowed in
+    if (!req.session.userId) {
+        res.status(401).send("Please log in.");
+        return;
+    }
+
+    // The ? marks get filled in by values in the same order as the columns
+    let sql = "INSERT INTO deals (user_id, address, bedrooms, list_price, monthly_profit, cash_return, target_return, max_offer) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+    // The user ID comes from the session and the rest is the deal the browser sent
+    let values = [req.session.userId, req.body.address, req.body.bedrooms, req.body.listPrice, req.body.monthlyProfit, req.body.cashReturn, req.body.targetReturn, req.body.maxOffer];
+
+    // Save the deal in the deals table
+    connection.query(sql, values, function(err, result) {
+        if (err) {
+            if (err.code === "ER_DUP_ENTRY") {
+                // 409 means this user already saved this address
+                res.status(409).send("You already saved this property.");
+            } else {
+                // Any other database problem. 500 means something broke on the server
+                console.log(err);
+                res.status(500).send("Something went wrong.");
+            }
+        } else {
+            // 201 means the deal was saved
+            res.status(201).send("Deal saved.");
+        }
+    });
+});
+
+
+
+
 // Start the server on port 3000
 app.listen(3000);

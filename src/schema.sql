@@ -25,6 +25,8 @@ CREATE TABLE deals (
     cash_return DECIMAL(8,2) NOT NULL,
     target_return DECIMAL(8,2) NOT NULL,
     max_offer DECIMAL(12,2) NOT NULL,
+    -- A user can only save the same address once
+    UNIQUE (user_id, address),
     -- Links the deal to a real user
     FOREIGN KEY (user_id) REFERENCES users(id)
 );

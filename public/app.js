@@ -4,18 +4,21 @@
  * Allows the user to click Analyze to check if a property is a good deal.
  */
 
+// Holds the last analyzed deal so Save Deal can send it
+let currentDeal;
+
 // Runs setupPage once all the elements are loaded in the browser
 $(document).ready(setupPage);
 
-// Sets up the page by hiding Save Deal and adding the button listener
+// Sets up the page by hiding Save Deal and adding the button listeners
 function setupPage () {
 	$(".saveDeal").hide();
 	addButtonListener();
 }
-
-// Listens for the form to be submitted then runs analyzeDeal
+// Waits for the Analyze form to be submitted or Save Deal to be clicked
 function addButtonListener () {
 	$("form").submit(analyzeDeal);
+	$("#saveDealBtn").click(saveDeal);
 }
 
 // Reads the input with this id and gives it back as a number
@@ -94,11 +97,38 @@ function analyzeDeal (event) {
 	// Finds the most the user can pay and still meet their goal
 	let highestOffer = findHighestOffer (listPrice, downPayment, interestRate, closingCosts, targetReturn, monthlyRent, vacancyAmount, managementAmount, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa);
 	
+
+	// Puts together the info that matches the deals table
+	currentDeal = {
+		address: $("#propertyAddress").val(),
+		bedrooms: bedrooms,
+		listPrice: listPrice,
+		monthlyProfit: monthlyProfit,
+		cashReturn: cashReturn,
+		targetReturn: targetReturn,
+		maxOffer: highestOffer
+	};
+
+
 	// Puts the results in the summary cards
 	showResults (listPrice,highestOffer, monthlyProfit, yearlyProfit, cashReturn, targetReturn );
 	
 	// Fills the cash flow table with the monthly numbers
 	displayMonthlyCashFlow (monthlyRent, vacancyRate, vacancyAmount, monthlyMortgage, monthlyTaxes, monthlyInsurance, monthlyRepairs, monthlyHoa, managementAmount, monthlyProfit);
+}
+
+// Runs when the user clicks Save Deal and sends the analyzed deal to the server
+function saveDeal() {
+	$.post("/deals", currentDeal, saveSuccess)
+		.fail(function(xhr) {
+			// Displays the error message sent back from the server
+			alert(xhr.responseText);
+		});
+}
+
+// Runs when the server says the deal was saved
+function saveSuccess() {
+	alert("Deal saved.");
 }
 
 // Takes the list price, down payment and interest rate, and returns the monthly mortgage
